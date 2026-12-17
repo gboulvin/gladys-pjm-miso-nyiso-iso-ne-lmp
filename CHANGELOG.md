@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - Real-time LMP (price, energy, congestion and loss components) of a PJM, MISO, NYISO or ISO-NE node, with history.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-pjm-miso-nyiso-iso-ne-lmp/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-pjm-miso-nyiso-iso-ne-lmp/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-pjm-miso-nyiso-iso-ne-lmp/releases/tag/v1.1.0
