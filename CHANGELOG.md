@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the PJM integration, created from the Gladys JavaScript template.
+- Real-time LMP (price, energy, congestion and loss components) of a PJM, MISO, NYISO or ISO-NE node, with history.
+- Scene triggers `price_above_threshold` and `negative_price`, scene action `refresh_price`, dashboard widget `lmp_status`.
+- Connection test action, descriptions and texts in English, French, German and Spanish, cover image.
+
+### Changed
+
+- Integration SDK checked: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+- The integration is cloud only and limited to the US and Canada (`countries`).
+
+### Removed
+
+- The template demo devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-pjm-miso-nyiso-iso-ne-lmp/commits/main

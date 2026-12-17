@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#13315c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g stroke="#1f4a82" stroke-width="1">
+    <path d="M0 400H800M0 340H800M0 280H800"/>
+  </g>
+  <polyline points="60,380 140,330 220,350 300,250 380,290 460,190 540,230 620,150 740,210" fill="none" stroke="#f9c80e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#f9c80e">
+    <circle cx="300" cy="250" r="9"/><circle cx="460" cy="190" r="9"/><circle cx="620" cy="150" r="9"/>
+  </g>
+  <path d="M120 120l-34 56h26l-10 44 40-62h-26z" fill="#f9c80e"/>
+  <text x="400" y="86" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">PJM</text>
+  <text x="400" y="470" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#cfe3ff">MISO · NYISO · ISO-NE</text>
+  <text x="400" y="506" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#8fb4e8">LMP $/MWh</text>
+</svg>
