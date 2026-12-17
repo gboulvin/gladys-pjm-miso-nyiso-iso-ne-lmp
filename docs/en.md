@@ -1,6 +1,6 @@
 # PJM
 
-Prix marginaux locaux pour les offres indexées du Nord-Est et du Midwest
+Local marginal prices (LMP) of PJM, MISO, NYISO and ISO-NE, for indexed energy plans in the Northeast and Midwest of the United States.
 
 ## Installation
 
@@ -10,11 +10,23 @@ Prix marginaux locaux pour les offres indexées du Nord-Est et du Midwest
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Market**: NYISO, MISO, PJM or ISO-NE.
+- **Node / zone**: NYISO zone name (e.g. `N.Y.C.`), MISO node name, PJM `pnode_id` or ISO-NE location id (e.g. `4000`).
+- **PJM subscription key**: only for PJM, a free key from [Data Miner](https://dataminer2.pjm.com/).
+- **ISO-NE login and password**: only for ISO-NE, a free web services account.
+- **High price threshold** ($/MWh) and **refresh interval** (markets publish every 5 minutes).
+
+NYISO and MISO need no account. Use **Test the connection** to check your settings. Credentials are only sent to the market's own servers.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates one device with the real-time LMP and its energy, congestion and loss components, in $/MWh, with history.
+
+## Scenes and dashboards
+
+**Triggers**: _Price above threshold_ (the LMP just reached your threshold) and _Negative price_, filterable by market. **Action**: _Refresh the price_ reads the LMP now and returns the price, the congestion, whether it is above the threshold and its time. **Widget**: _LMP price_ shows the live price and congestion, the market, the price level and a refresh button.
 
 ## Help
 

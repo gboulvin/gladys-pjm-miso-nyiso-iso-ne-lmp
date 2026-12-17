@@ -3,79 +3,207 @@
   "type": "device",
   "name": "PJM",
   "description": {
-    "en": "Prix marginaux locaux pour les offres indexées du Nord-Est et du Midwest",
-    "fr": "Intégration PJM / MISO / NYISO / ISO-NE LMP pour Gladys Assistant.",
-    "de": "PJM / MISO / NYISO / ISO-NE LMP-Integration für Gladys Assistant.",
-    "es": "Integración de PJM / MISO / NYISO / ISO-NE LMP para Gladys Assistant."
+    "en": "Local marginal prices (LMP) of PJM, MISO, NYISO and ISO-NE for indexed energy plans",
+    "fr": "Prix marginaux locaux PJM, MISO, NYISO et ISO-NE pour les offres indexées",
+    "de": "Lokale Grenzpreise (LMP) von PJM, MISO, NYISO und ISO-NE für indexierte Tarife",
+    "es": "Precios marginales locales de PJM, MISO, NYISO e ISO-NE para tarifas indexadas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-pjm-miso-nyiso-iso-ne-lmp:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-pjm-miso-nyiso-iso-ne-lmp/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Pick your market and the pricing node of your area. NYISO and MISO need no account; PJM needs a free Data Miner key, ISO-NE a free web services account.",
+        "fr": "Choisissez votre marché et le nœud de prix de votre zone. NYISO et MISO n'exigent aucun compte ; PJM demande une clé Data Miner gratuite, ISO-NE un compte gratuit de services web.",
+        "de": "Wählen Sie Ihren Markt und den Preisknoten Ihrer Region. NYISO und MISO brauchen kein Konto; PJM benötigt einen kostenlosen Data-Miner-Schlüssel, ISO-NE ein kostenloses Webservice-Konto.",
+        "es": "Elija su mercado y el nodo de precios de su zona. NYISO y MISO no requieren cuenta; PJM necesita una clave gratuita de Data Miner e ISO-NE una cuenta gratuita de servicios web."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.nyiso.com/energy-market-operational-data",
+          "label": {
+            "en": "NYISO data",
+            "fr": "Données NYISO",
+            "de": "NYISO-Daten",
+            "es": "Datos de NYISO"
+          }
+        },
+        {
+          "url": "https://dataminer2.pjm.com/",
+          "label": {
+            "en": "PJM Data Miner",
+            "fr": "PJM Data Miner",
+            "de": "PJM Data Miner",
+            "es": "PJM Data Miner"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "iso",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Market",
+        "fr": "Marché",
+        "de": "Markt",
+        "es": "Mercado"
+      },
+      "required": true,
+      "default": "nyiso",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "nyiso",
+          "label": {
+            "en": "NYISO (New York)",
+            "fr": "NYISO (New York)",
+            "de": "NYISO (New York)",
+            "es": "NYISO (Nueva York)"
+          }
+        },
+        {
+          "value": "miso",
+          "label": {
+            "en": "MISO (Midwest)",
+            "fr": "MISO (Midwest)",
+            "de": "MISO (Mittlerer Westen)",
+            "es": "MISO (Medio Oeste)"
+          }
+        },
+        {
+          "value": "pjm",
+          "label": {
+            "en": "PJM (Mid-Atlantic)",
+            "fr": "PJM (Atlantique centre)",
+            "de": "PJM (Mittelatlantik)",
+            "es": "PJM (Atlántico medio)"
+          }
+        },
+        {
+          "value": "isone",
+          "label": {
+            "en": "ISO-NE (New England)",
+            "fr": "ISO-NE (Nouvelle-Angleterre)",
+            "de": "ISO-NE (Neuengland)",
+            "es": "ISO-NE (Nueva Inglaterra)"
+          }
+        }
       ]
+    },
+    {
+      "key": "node",
+      "type": "string",
+      "label": {
+        "en": "Node / zone",
+        "fr": "Nœud / zone",
+        "de": "Knoten / Zone",
+        "es": "Nodo / zona"
+      },
+      "description": {
+        "en": "NYISO zone name, MISO node name, PJM pnode id or ISO-NE location id.",
+        "fr": "Nom de zone NYISO, nom de nœud MISO, pnode_id PJM ou identifiant de lieu ISO-NE.",
+        "de": "NYISO-Zonenname, MISO-Knotenname, PJM-pnode-ID oder ISO-NE-Standort-ID.",
+        "es": "Nombre de zona NYISO, nodo MISO, pnode_id de PJM o id de ubicación de ISO-NE."
+      },
+      "placeholder": {
+        "en": "e.g. N.Y.C., 4000, 51288",
+        "fr": "ex. N.Y.C., 4000, 51288",
+        "de": "z. B. N.Y.C., 4000, 51288",
+        "es": "p. ej. N.Y.C., 4000, 51288"
+      },
+      "required": true,
+      "default": "N.Y.C."
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "PJM subscription key",
+        "fr": "Clé d'abonnement PJM",
+        "de": "PJM-Abonnementschlüssel",
+        "es": "Clave de suscripción PJM"
+      },
+      "description": {
+        "en": "Data Miner 2 key, only for PJM.",
+        "fr": "Clé Data Miner 2, uniquement pour PJM.",
+        "de": "Data-Miner-2-Schlüssel, nur für PJM.",
+        "es": "Clave de Data Miner 2, solo para PJM."
+      },
+      "required": false
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "ISO-NE login",
+        "fr": "Identifiant ISO-NE",
+        "de": "ISO-NE-Benutzername",
+        "es": "Usuario ISO-NE"
+      },
+      "description": {
+        "en": "Web services account, only for ISO-NE.",
+        "fr": "Compte de services web, uniquement pour ISO-NE.",
+        "de": "Webservice-Konto, nur für ISO-NE.",
+        "es": "Cuenta de servicios web, solo para ISO-NE."
+      },
+      "required": false
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "ISO-NE password",
+        "fr": "Mot de passe ISO-NE",
+        "de": "ISO-NE-Passwort",
+        "es": "Contraseña ISO-NE"
+      },
+      "required": false
+    },
+    {
+      "key": "high_price_threshold",
+      "type": "number",
+      "label": {
+        "en": "High price threshold ($/MWh)",
+        "fr": "Seuil de prix élevé ($/MWh)",
+        "de": "Schwelle für hohen Preis ($/MWh)",
+        "es": "Umbral de precio alto ($/MWh)"
+      },
+      "description": {
+        "en": "The 'price above threshold' trigger fires when the LMP reaches it.",
+        "fr": "Le déclencheur « prix au-dessus du seuil » part quand le LMP l'atteint.",
+        "de": "Der Auslöser „Preis über Schwelle“ feuert, wenn der LMP sie erreicht.",
+        "es": "El activador «precio sobre el umbral» se dispara cuando el LMP lo alcanza."
+      },
+      "required": false,
+      "default": 100,
+      "min": -1000,
+      "max": 10000
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Markets publish a price every 5 minutes (60 s minimum).",
+        "fr": "Les marchés publient un prix toutes les 5 minutes (60 s minimum).",
+        "de": "Die Märkte veröffentlichen alle 5 Minuten einen Preis (mindestens 60 s).",
+        "es": "Los mercados publican un precio cada 5 minutos (mínimo 60 s)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +213,280 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_above_threshold",
+      "label": {
+        "en": "Price above threshold",
+        "fr": "Prix au-dessus du seuil",
+        "de": "Preis über Schwelle",
+        "es": "Precio sobre el umbral"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The LMP just reached the high price threshold.",
+        "fr": "Le LMP vient d'atteindre le seuil de prix élevé.",
+        "de": "Der LMP hat soeben die Schwelle für hohe Preise erreicht.",
+        "es": "El LMP acaba de alcanzar el umbral de precio alto."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "iso",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Market",
+            "fr": "Marché",
+            "de": "Markt",
+            "es": "Mercado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "nyiso",
+              "label": {
+                "en": "NYISO",
+                "fr": "NYISO",
+                "de": "NYISO",
+                "es": "NYISO"
+              }
+            },
+            {
+              "value": "miso",
+              "label": {
+                "en": "MISO",
+                "fr": "MISO",
+                "de": "MISO",
+                "es": "MISO"
+              }
+            },
+            {
+              "value": "pjm",
+              "label": {
+                "en": "PJM",
+                "fr": "PJM",
+                "de": "PJM",
+                "es": "PJM"
+              }
+            },
+            {
+              "value": "isone",
+              "label": {
+                "en": "ISO-NE",
+                "fr": "ISO-NE",
+                "de": "ISO-NE",
+                "es": "ISO-NE"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price ($/MWh)",
+            "fr": "Prix ($/MWh)",
+            "de": "Preis ($/MWh)",
+            "es": "Precio ($/MWh)"
+          }
+        },
+        {
+          "key": "node",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Node",
+            "fr": "Nœud",
+            "de": "Knoten",
+            "es": "Nodo"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold ($/MWh)",
+            "fr": "Seuil ($/MWh)",
+            "de": "Schwelle ($/MWh)",
+            "es": "Umbral ($/MWh)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "negative_price",
+      "label": {
+        "en": "Negative price",
+        "fr": "Prix négatif",
+        "de": "Negativer Preis",
+        "es": "Precio negativo"
+      },
+      "description": {
+        "en": "The LMP just went below zero: surplus power, a good time to consume.",
+        "fr": "Le LMP vient de passer sous zéro : surplus d'énergie, bon moment pour consommer.",
+        "de": "Der LMP ist unter null gefallen: Stromüberschuss, guter Zeitpunkt zum Verbrauchen.",
+        "es": "El LMP acaba de bajar de cero: excedente de energía, buen momento para consumir."
+      },
+      "fields": [
+        {
+          "key": "iso",
+          "type": "multi_select",
+          "label": {
+            "en": "Market",
+            "fr": "Marché",
+            "de": "Markt",
+            "es": "Mercado"
+          },
+          "options": [
+            {
+              "value": "nyiso",
+              "label": {
+                "en": "NYISO",
+                "fr": "NYISO",
+                "de": "NYISO",
+                "es": "NYISO"
+              }
+            },
+            {
+              "value": "miso",
+              "label": {
+                "en": "MISO",
+                "fr": "MISO",
+                "de": "MISO",
+                "es": "MISO"
+              }
+            },
+            {
+              "value": "pjm",
+              "label": {
+                "en": "PJM",
+                "fr": "PJM",
+                "de": "PJM",
+                "es": "PJM"
+              }
+            },
+            {
+              "value": "isone",
+              "label": {
+                "en": "ISO-NE",
+                "fr": "ISO-NE",
+                "de": "ISO-NE",
+                "es": "ISO-NE"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price ($/MWh)",
+            "fr": "Prix ($/MWh)",
+            "de": "Preis ($/MWh)",
+            "es": "Precio ($/MWh)"
+          }
+        },
+        {
+          "key": "node",
+          "type": "string",
+          "label": {
+            "en": "Node",
+            "fr": "Nœud",
+            "de": "Knoten",
+            "es": "Nodo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_price",
+      "label": {
+        "en": "Refresh the price",
+        "fr": "Actualiser le prix",
+        "de": "Preis aktualisieren",
+        "es": "Actualizar el precio"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the current LMP now and make it available to the scene.",
+        "fr": "Lit le LMP actuel maintenant et le met à disposition de la scène.",
+        "de": "Liest den aktuellen LMP jetzt und stellt ihn der Szene bereit.",
+        "es": "Lee el LMP actual ahora y lo pone a disposición de la escena."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price ($/MWh)",
+            "fr": "Prix ($/MWh)",
+            "de": "Preis ($/MWh)",
+            "es": "Precio ($/MWh)"
+          }
+        },
+        {
+          "key": "congestion",
+          "type": "number",
+          "label": {
+            "en": "Congestion ($/MWh)",
+            "fr": "Congestion ($/MWh)",
+            "de": "Engpass ($/MWh)",
+            "es": "Congestión ($/MWh)"
+          }
+        },
+        {
+          "key": "above_threshold",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Above threshold",
+            "fr": "Au-dessus du seuil",
+            "de": "Über Schwelle",
+            "es": "Sobre el umbral"
+          }
+        },
+        {
+          "key": "timestamp",
+          "type": "string",
+          "label": {
+            "en": "Price time",
+            "fr": "Heure du prix",
+            "de": "Preiszeit",
+            "es": "Hora del precio"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "lmp_status",
+      "label": {
+        "en": "LMP price",
+        "fr": "Prix LMP",
+        "de": "LMP-Preis",
+        "es": "Precio LMP"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live LMP and congestion, market, price level and a refresh button.",
+        "fr": "LMP et congestion en direct, marché, niveau de prix et bouton d'actualisation.",
+        "de": "LMP und Engpass live, Markt, Preisniveau und Aktualisieren-Schaltfläche.",
+        "es": "LMP y congestión en vivo, mercado, nivel de precio y botón de actualización."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["US", "CA"]
 }
