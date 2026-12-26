@@ -30,25 +30,30 @@ async function getText(fetchImpl, url, headers = {}) {
   return response.text();
 }
 
+// Built once: each Intl.DateTimeFormat holds native memory the GC does not
+// see, so creating one per call makes the container grow until it is killed.
+const NEW_YORK_DATE_FORMAT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+const NEW_YORK_OFFSET_FORMAT = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  timeZoneName: 'shortOffset',
+});
+
 // Wall-clock parts of a date in the New York time zone (NYISO publishes in it).
 function newYorkDate(now) {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/New_York',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
+  const parts = NEW_YORK_DATE_FORMAT.format(now);
   return parts.replace(/-/g, '');
 }
 
 // Offset of New York from UTC, in minutes, at the given instant.
 function newYorkOffsetMinutes(instant) {
-  const name = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    timeZoneName: 'shortOffset',
-  })
-    .formatToParts(instant)
-    .find((part) => part.type === 'timeZoneName').value; // "GMT-5"
+  const name = NEW_YORK_OFFSET_FORMAT.formatToParts(instant).find(
+    (part) => part.type === 'timeZoneName',
+  ).value; // "GMT-5"
   const match = name.match(/GMT([+-]\d+)/);
   return match ? Number(match[1]) * 60 : 0;
 }
